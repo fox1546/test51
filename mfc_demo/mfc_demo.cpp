@@ -296,21 +296,21 @@ void DrawBoard(HDC hdc, HWND hWnd)
         SetBkMode(hdc, TRANSPARENT);
         HFONT hFont = CreateFont(36, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-            DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("微软雅黑"));
+            DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("Arial"));
         HFONT hOldFont = (HFONT)SelectObject(hdc, hFont);
         
-        TextOut(hdc, rc.right / 2, 100, _T("跳棋游戏"), _tcslen(_T("跳棋游戏")));
+        TextOut(hdc, rc.right / 2, 100, _T("Checkers Game"), _tcslen(_T("Checkers Game")));
         
         SelectObject(hdc, hOldFont);
         DeleteObject(hFont);
         
         hFont = CreateFont(18, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-            DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("微软雅黑"));
+            DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("Arial"));
         hOldFont = (HFONT)SelectObject(hdc, hFont);
         
-        TextOut(hdc, rc.right / 2, 180, _T("请点击\"目录->配置\"设置游戏参数"), _tcslen(_T("请点击\"目录->配置\"设置游戏参数")));
-        TextOut(hdc, rc.right / 2, 220, _T("然后点击\"目录->开始\"开始游戏"), _tcslen(_T("然后点击\"目录->开始\"开始游戏")));
+        TextOut(hdc, rc.right / 2, 180, _T("Click Menu->Config to setup game"), _tcslen(_T("Click Menu->Config to setup game")));
+        TextOut(hdc, rc.right / 2, 220, _T("Then click Menu->Start to begin"), _tcslen(_T("Then click Menu->Start to begin")));
         
         SelectObject(hdc, hOldFont);
         DeleteObject(hFont);
@@ -425,20 +425,20 @@ void DrawBoard(HDC hdc, HWND hWnd)
     SetBkMode(hdc, TRANSPARENT);
     HFONT hStatusFont = CreateFont(16, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
         DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-        DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("微软雅黑"));
+        DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, _T("Arial"));
     HFONT hOldFont = (HFONT)SelectObject(hdc, hStatusFont);
     
     CString statusText;
     if (g_game.IsGameOver())
     {
-        statusText.Format(_T("游戏结束！%s获胜！"), g_game.GetPlayerName(g_game.GetWinner()));
+        statusText.Format(_T("Game Over! %s Wins!"), g_game.GetPlayerName(g_game.GetWinner()));
     }
     else
     {
-        statusText.Format(_T("当前回合：%s"), g_game.GetPlayerName(g_game.GetCurrentPlayer()));
+        statusText.Format(_T("Current Turn: %s"), g_game.GetPlayerName(g_game.GetCurrentPlayer()));
         if (g_gameMode == MODE_AI && g_game.GetCurrentPlayer() != PLAYER_RED)
         {
-            statusText += _T(" (AI思考中...)");
+            statusText += _T(" (AI thinking...)");
         }
     }
     
@@ -447,7 +447,7 @@ void DrawBoard(HDC hdc, HWND hWnd)
     
     const GameStats& stats = g_game.GetStats();
     CString statsText;
-    statsText.Format(_T("总回合：%d   玩家回合：%d   AI回合：%d"), 
+    statsText.Format(_T("Total Moves: %d   Player Moves: %d   AI Moves: %d"), 
         stats.totalMoves, stats.playerMoves, stats.aiMoves);
     SetTextColor(hdc, RGB(128, 128, 128));
     TextOut(hdc, 10, 35, statsText, statsText.GetLength());
@@ -655,16 +655,16 @@ void ShowGameOver(HWND hWnd, PlayerColor winner)
     
     const GameStats& stats = g_game.GetStats();
     CString msg;
-    msg.Format(_T("游戏结束！\n\n")
-        _T("获胜者：%s\n\n")
-        _T("统计信息：\n")
-        _T("  总回合数：%d\n")
-        _T("  玩家回合数：%d\n")
-        _T("  AI回合数：%d\n"),
+    msg.Format(_T("Game Over!\n\n")
+        _T("Winner: %s\n\n")
+        _T("Statistics:\n")
+        _T("  Total Moves: %d\n")
+        _T("  Player Moves: %d\n")
+        _T("  AI Moves: %d\n"),
         g_game.GetPlayerName(winner),
         stats.totalMoves,
         stats.playerMoves,
         stats.aiMoves);
     
-    MessageBox(hWnd, msg, _T("游戏结束"), MB_OK | MB_ICONINFORMATION);
+    MessageBox(hWnd, msg, _T("Game Over"), MB_OK | MB_ICONINFORMATION);
 }

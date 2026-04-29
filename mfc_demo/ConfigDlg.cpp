@@ -34,20 +34,20 @@ BOOL CConfigDlg::OnInitDialog()
     CComboBox* pModeCombo = (CComboBox*)GetDlgItem(IDC_MODE_COMBO);
     CComboBox* pColorCombo = (CComboBox*)GetDlgItem(IDC_COLOR_COMBO);
 
-    pPlayersCombo->AddString(_T("2人"));
-    pPlayersCombo->AddString(_T("3人"));
-    pPlayersCombo->AddString(_T("4人"));
-    pPlayersCombo->AddString(_T("6人"));
+    pPlayersCombo->AddString(_T("2 Players"));
+    pPlayersCombo->AddString(_T("3 Players"));
+    pPlayersCombo->AddString(_T("4 Players"));
+    pPlayersCombo->AddString(_T("6 Players"));
     pPlayersCombo->SetCurSel(m_nPlayerCount / 2 - 1);
 
-    pModeCombo->AddString(_T("玩家对战"));
-    pModeCombo->AddString(_T("人机对战"));
+    pModeCombo->AddString(_T("Player vs Player"));
+    pModeCombo->AddString(_T("Player vs AI"));
     pModeCombo->SetCurSel(m_gameMode);
 
-    pColorCombo->AddString(_T("白色"));
-    pColorCombo->AddString(_T("浅蓝色"));
-    pColorCombo->AddString(_T("浅绿色"));
-    pColorCombo->AddString(_T("浅灰色"));
+    pColorCombo->AddString(_T("White"));
+    pColorCombo->AddString(_T("Light Blue"));
+    pColorCombo->AddString(_T("Light Green"));
+    pColorCombo->AddString(_T("Light Gray"));
     pColorCombo->SetCurSel(m_bgColor);
 
     return TRUE;

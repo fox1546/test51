@@ -765,19 +765,19 @@ CString CheckersGame::GetPlayerName(PlayerColor color) const
     switch (color)
     {
     case PLAYER_RED:
-        return _T("红方");
+        return _T("Player Red");
     case PLAYER_GREEN:
-        return _T("绿方");
+        return _T("Player Green");
     case PLAYER_BLUE:
-        return _T("蓝方");
+        return _T("Player Blue");
     case PLAYER_YELLOW:
-        return _T("黄方");
+        return _T("Player Yellow");
     case PLAYER_PURPLE:
-        return _T("紫方");
+        return _T("Player Purple");
     case PLAYER_ORANGE:
-        return _T("橙方");
+        return _T("Player Orange");
     default:
-        return _T("无");
+        return _T("None");
     }
 }
 
